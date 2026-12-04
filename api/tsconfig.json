@@ -1,12 +1,19 @@
 {
   "compilerOptions": {
     "module": "commonjs",
+<<<<<<< HEAD
     "target": "ES2021",
     "declaration": false,
+=======
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "declaration": true,
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
+<<<<<<< HEAD
     "esModuleInterop": true,
     "sourceMap": true,
     "outDir": "./dist",
@@ -19,3 +26,19 @@
   },
   "include": ["src/**/*"]
 }
+=======
+    "target": "ES2023",
+    "types": ["node"],
+    "sourceMap": true,
+    "outDir": "./dist",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "strictNullChecks": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "noFallthroughCasesInSwitch": false
+  }
+}
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf

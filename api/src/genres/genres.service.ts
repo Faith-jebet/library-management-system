@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateGenreDto } from './dto/create-genre.dto';
@@ -46,12 +47,45 @@ export class GenresService {
       where: { id },
       data: updateGenreDto,
     });
+=======
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateGenreDto, UpdateGenreDto } from './dto/genre.dto';
+
+@Injectable()
+export class GenresService {
+  constructor(private prisma: PrismaService) {}
+
+  create(dto: CreateGenreDto) {
+    return this.prisma.genre.create({ data: dto });
+  }
+
+  findAll() {
+    return this.prisma.genre.findMany();
+  }
+
+  async findOne(id: number) {
+    const genre = await this.prisma.genre.findUnique({ where: { id } });
+    if (!genre) throw new NotFoundException(`Genre ${id} not found`); // 404
+    return genre;
+  }
+
+  async update(id: number, dto: UpdateGenreDto) {
+    await this.findOne(id); // reuses the 404 check
+    return this.prisma.genre.update({ where: { id }, data: dto });
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf
   }
 
   async remove(id: number) {
     await this.findOne(id);
+<<<<<<< HEAD
     return this.prisma.genre.delete({
       where: { id },
     });
   }
 }
+=======
+    return this.prisma.genre.delete({ where: { id } });
+  }
+}
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf

@@ -8,6 +8,7 @@ datasource db {
 }
 
 enum Role {
+<<<<<<< HEAD
   PATRON
   LIBRARIAN
 }
@@ -35,6 +36,17 @@ model User {
   reviews        Review[]
   borrowRequests BorrowRequest[]
   bookings       Booking[]
+=======
+  USER
+  LIBRARIAN
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  role     Role   @default(USER)
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf
 }
 
 model Genre {
@@ -44,6 +56,7 @@ model Genre {
 }
 
 model Book {
+<<<<<<< HEAD
   id             Int             @id @default(autoincrement())
   title          String
   author         String
@@ -114,3 +127,13 @@ model Booking {
   @@index([spaceId, startTime, endTime])
   @@index([userId])
 }
+=======
+  id          Int    @id @default(autoincrement())
+  title       String
+  author      String
+  isbn        String @unique
+  totalCopies Int
+  genreId     Int
+  genre       Genre  @relation(fields: [genreId], references: [id])
+}
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf

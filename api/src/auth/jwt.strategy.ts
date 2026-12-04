@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
@@ -28,3 +29,24 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     };
   }
 }
+=======
+import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { PassportStrategy } from '@nestjs/passport';
+import { ExtractJwt, Strategy } from 'passport-jwt';
+
+@Injectable()
+export class JwtStrategy extends PassportStrategy(Strategy) {
+  constructor(config: ConfigService) {
+    super({
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(), // reads "Authorization: Bearer <token>"
+      secretOrKey: config.getOrThrow<string>('JWT_SECRET'),
+    });
+  }
+
+  // Runs only if the token is valid. The return value becomes req.user.
+  validate(payload: { sub: number; email: string; role: string }) {
+    return { id: payload.sub, email: payload.email, role: payload.role };
+  }
+}
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf

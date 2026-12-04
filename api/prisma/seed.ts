@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import { PrismaClient, Role } from '@prisma/client';
+=======
+import { PrismaClient } from '@prisma/client';
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf
 import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
+<<<<<<< HEAD
 const catalog: Record<string, [string, string, string, number][]> = {
   'Science Fiction': [
     ['Dune', 'Frank Herbert', '9780441013593', 1965],
@@ -84,3 +89,16 @@ main()
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());
+=======
+async function main() {
+  const password = await bcrypt.hash('librarian123', 10);
+  await prisma.user.upsert({ // upsert = update if exists, otherwise create, so it's safe to re-run
+    where: { email: 'librarian@library.com' },
+    update: {},
+    create: { email: 'librarian@library.com', password, role: 'LIBRARIAN' },
+  });
+  console.log('Librarian seeded');
+}
+
+main().finally(() => prisma.$disconnect());
+>>>>>>> 65f714f7f30a820a29e91926901a3afeaa67becf
