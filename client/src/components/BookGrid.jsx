@@ -5,6 +5,7 @@ export default function BookGrid({ genreId, search, sortBy = 'none' }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let isCancelled = false;
@@ -53,7 +54,7 @@ export default function BookGrid({ genreId, search, sortBy = 'none' }) {
     return () => {
       isCancelled = true;
     };
-  }, [genreId, search]);
+  }, [genreId, search, retryCount]);
 
   // Stretch: Sort by title or author
   const sortedBooks = [...books].sort((a, b) => {
@@ -93,19 +94,7 @@ export default function BookGrid({ genreId, search, sortBy = 'none' }) {
         <button
           type="button"
           className="retry-button"
-          onClick={() => {
-            setLoading(true);
-            setError(null);
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-            const queryParams = new URLSearchParams();
-            if (genreId) queryParams.append('genreId', genreId);
-            if (search) queryParams.append('search', search);
-            fetch(`${apiUrl}/books?${queryParams.toString()}`)
-              .then((res) => res.json())
-              .then((data) => setBooks(Array.isArray(data) ? data : []))
-              .catch((err) => setError(err.message))
-              .finally(() => setLoading(false));
-          }}
+          onClick={() => setRetryCount((count) => count + 1)}
         >
           Try Again
         </button>
