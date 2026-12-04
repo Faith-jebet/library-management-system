@@ -50,10 +50,17 @@ const getInitialState = () => {
 export function ReadingListProvider({ children }) {
   const [readingList, dispatch] = useReducer(readingListReducer, [], getInitialState);
 
-  // Persist state to localStorage whenever readingList changes
+  // Persist state to localStorage (and user-scoped key when logged in)
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(readingList));
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+        if (parsedUser?.id) {
+          localStorage.setItem(`readingList_user_${parsedUser.id}`, JSON.stringify(readingList));
+        }
+      }
     } catch (error) {
       console.error('Failed to persist reading list to localStorage:', error);
     }

@@ -9,6 +9,8 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import SpaceBookingPage from './pages/SpaceBookingPage';
 import ReadingListPage from './pages/ReadingListPage';
+import AdminBorrowRequestsPage from './pages/AdminBorrowRequestsPage';
+import AdminBookingsPage from './pages/AdminBookingsPage';
 
 export default function App() {
   return (
@@ -39,6 +41,22 @@ export default function App() {
               }
             />
             <Route path="/reading-list" element={<ReadingListPage />} />
+            <Route
+              path="/admin/borrow-requests"
+              element={
+                <ProtectedRoute>
+                  <AdminBorrowRequestsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <ProtectedRoute>
+                  <AdminBookingsPage />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
         </main>
 

@@ -59,6 +59,23 @@ async function main() {
     update: { password: patronPassword },
     create: { email: 'patron@example.com', name: 'Pat Patron', password: patronPassword, role: Role.PATRON },
   });
+
+  const spaces = [
+    { name: 'Quiet Study Pod A', capacity: 1, location: 'Floor 2 - Quiet Zone' },
+    { name: 'Quiet Study Pod B', capacity: 1, location: 'Floor 2 - Quiet Zone' },
+    { name: 'Group Discussion Room 1', capacity: 6, location: 'Floor 1 - East Wing' },
+    { name: 'Group Discussion Room 2', capacity: 8, location: 'Floor 1 - West Wing' },
+    { name: 'Digital Media & Audio Station', capacity: 2, location: 'Floor 3 - Media Lab' },
+    { name: 'Library Seminar Room', capacity: 20, location: 'Floor 3 - Main Hall' },
+  ];
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: { capacity: space.capacity, location: space.location },
+      create: space,
+    });
+  }
 }
 
 main()

@@ -5,16 +5,38 @@ import { useReadingList } from '../context/ReadingListContext';
 export default function ReadingListPage() {
   const { readingList, removeBook, clearList } = useReadingList();
   const [borrowSuccess, setBorrowSuccess] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const handleBorrow = () => {
+  const handleBorrow = async () => {
     const token = localStorage.getItem('token') || localStorage.getItem('accessToken');
     if (!token) {
       navigate('/login', { state: { from: { pathname: '/reading-list' } } });
       return;
     }
 
-    setBorrowSuccess(true);
+    setSubmitting(true);
+    setError(null);
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const res = await fetch(`${apiUrl}/borrow-requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ bookIds: readingList.map((b) => b.id) }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to submit borrow request.');
+      setBorrowSuccess(true);
+      clearList();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (readingList.length === 0) {
@@ -52,9 +74,15 @@ export default function ReadingListPage() {
         </div>
       </header>
 
+      {error && (
+        <div className="auth-error-alert" role="alert">
+          {error}
+        </div>
+      )}
+
       {borrowSuccess && (
         <div className="borrow-success-banner" role="status">
-          <span aria-hidden="true">&#9989;</span> Borrow request submitted for {readingList.length} books! Pickup ready at circulation desk.
+          <span aria-hidden="true">&#9989;</span> Borrow request submitted! Pickup ready at circulation desk.
         </div>
       )}
 
@@ -91,8 +119,11 @@ export default function ReadingListPage() {
           type="button"
           className="borrow-all-btn"
           onClick={handleBorrow}
+          disabled={submitting}
         >
-          Submit Borrow Request ({readingList.length} {readingList.length === 1 ? 'Book' : 'Books'}) &rarr;
+          {submitting
+            ? 'Submitting...'
+            : `Submit Borrow Request (${readingList.length} ${readingList.length === 1 ? 'Book' : 'Books'}) →`}
         </button>
       </div>
     </div>

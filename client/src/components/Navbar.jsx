@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext';
 
 export default function Navbar() {
-  const { count } = useReadingList();
+  const { count, readingList, clearList } = useReadingList();
   const navigate = useNavigate();
   const token = localStorage.getItem('token') || localStorage.getItem('accessToken');
   
@@ -16,9 +16,17 @@ export default function Navbar() {
   }
 
   const handleLogout = () => {
+    if (user?.id) {
+      try {
+        localStorage.setItem(`readingList_user_${user.id}`, JSON.stringify(readingList));
+      } catch (err) {
+        console.warn('Could not save user reading list on logout:', err);
+      }
+    }
     localStorage.removeItem('token');
     localStorage.removeItem('accessToken');
     localStorage.removeItem('user');
+    clearList();
     navigate('/login');
   };
 
@@ -43,6 +51,17 @@ export default function Navbar() {
               {count}
             </span>
           </Link>
+
+          {user?.role === 'LIBRARIAN' && (
+            <>
+              <Link to="/admin/borrow-requests" className="nav-link">
+                Admin Loans
+              </Link>
+              <Link to="/admin/bookings" className="nav-link">
+                Admin Bookings
+              </Link>
+            </>
+          )}
 
           {token ? (
             <div className="nav-auth-group">
